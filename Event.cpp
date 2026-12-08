@@ -24,21 +24,21 @@ namespace planning{
   int Event::currentCode = 1 ;
 
   Event::Event(){
-    cout<<"constructeur par defaut"<<endl;
+    //cout<<"constructeur par defaut"<<endl;
     setCode(1);
     setTitle("default");
     timing=nullptr;
   }
 
   Event::Event(int c, const string t){
-    cout << "constructeur d'initialisation (sans timing)" << endl;
+    //cout << "constructeur d'initialisation (sans timing)" << endl;
     setCode(c);
     setTitle(t);
     timing=nullptr;
   }
 
   Event::Event(int c,const string t,const Timing& p){
-    cout<<"constructeur d'initialisation"<<endl;
+    //cout<<"constructeur d'initialisation"<<endl;
     setCode(c);
     setTitle(t);
     timing=nullptr;
@@ -46,14 +46,14 @@ namespace planning{
   }
 
   Event::Event(const Event& e){
-    cout<<"constructeur de copie"<<endl;
+    //cout<<"constructeur de copie"<<endl;
     setTitle(e.getTitle());
     setCode(e.getCode());
     setTiming(e.getTiming());
   }
 
   Event::~Event(){
-    cout<<">>> destructeur <<<"<<endl;
+    //cout<<">>> destructeur <<<"<<endl;
   }
       
   void Event::setTitle(const string t){

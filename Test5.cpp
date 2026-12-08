@@ -104,24 +104,18 @@ void Essai1()
 
     cout << "On modifie l'heure de h1 : " << endl;
     cout << "Nouvelle heure : "; cin >> hour; 
-    try{h1.setHour(hour);}
-    catch(const TimeException& e){
-      e.display();
-    }
+    h1.setHour(hour);
     cout << "--> h1 = " << h1 << endl << endl;
 
     cout << "On modifie les minutes de h1 : " << endl;
     cout << "Nouvelles minutes : "; cin >> minute; 
-    try{h1.setMinute(minute);}
-    catch(const TimeException& e){
-    e.display();
-    } // !!!
+    h1.setMinute(minute);
     cout << "--> h1 = " << h1 << endl << endl;
 
     cout << "Entrez la duree d1 : " << endl;
     int minutes;
     cout << "Duree en minutes : "; cin >> minutes; cin.ignore();
-    Time d1(minutes); // !!!
+    Time d1(minutes);
     cout << "--> d1 = " << d1 << endl << endl;
   }
   catch(const TimeException& e){
@@ -359,7 +353,6 @@ void Essai11()
 {
   cout << "----- 11. Gestion de plusieurs exceptions simultanement ---" << endl;
   // A COMPLETER : Traitez TOUTES les exceptions susceptible d'etre lancee par le bloc de code suivant (try...catch)
-
   try
   {
     Timing t;
@@ -369,30 +362,23 @@ void Essai11()
     cout << "Encodez un timing :" << endl;
     cout << "Jour = ";
     getline(cin,day);
-    try{t.setDay(day);}
-    catch(const TimeException& e){
-      e.display();
-    }
+    t.setDay(day);
     cout << "Heure = ";
     cin >> hour;
-    try{t.setStart(hour);}
-    catch(const TimeException& e){
-      e.display();
-    }
+    t.setStart(hour);
     cout << "Duree en minutes = ";
     cin >> d;
     cin.ignore();
-    try{t.setDuration(Time(d));}
-    catch(const TimeException& e){
-      e.display();
-    }
+    t.setDuration(Time(d));
     cout << endl << "Timing encode : ";
     t.display();
     cout << endl;
     Event e(1,"Theorie C++");
     cout << "Voici un Event non planifie : ";
-    try{e.display();}
-    catch(const TimeException& e){
+    try{
+      e.display();
+    }
+    catch(const TimingException& e){
       e.display();
     }
     cout << "Voulez-vous planifier cet Event (o/n) ? ";
@@ -410,4 +396,3 @@ void Essai11()
     e.display();
   }
 }
-

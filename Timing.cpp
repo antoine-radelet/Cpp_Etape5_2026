@@ -43,8 +43,8 @@ namespace planning{
 	}
 
 	void Timing::setDay(const string& d) {
-    if (d != "MONDAY" && d != "TUESDAY" && d != "WEDNESDAY" && d != "THURSDAY"
-        && d != "FRIDAY" && d != "SATURDAY" && d != "SUNDAY" && d != "pas de jour"){
+    if (d != "Lundi" && d != "Mardi" && d != "Mercredi" && d != "Jeudi"
+        && d != "Vendredi" && d != "Samedi" && d != "Dimanche" && d != "pas de jour"){
         throw TimingException(TimingException::INVALID_DAY);
     }
     else day = d;

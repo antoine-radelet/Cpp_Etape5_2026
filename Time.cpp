@@ -41,14 +41,14 @@ namespace planning{
 		if(h<0 or h > 23) {
 			throw TimeException(TimeException::INVALID_HOUR);
 		}
-		hour=h;
+		else hour=h;
 	}
 
 	void Time::setMinute(int m){
 		if(m<0 or m > 59){
 			throw TimeException(TimeException::INVALID_MINUTE);
 		}
-		min=m;
+		else min=m;
 	}
 
 	int Time::getHour()const {

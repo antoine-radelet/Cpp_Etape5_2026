@@ -9,22 +9,22 @@ using namespace std;
 namespace planning {
 
     Exception::Exception(){
-        cout<<"constructeur par defaut (mere)"<<endl;
+        //cout<<"constructeur par defaut (mere)"<<endl;
         setMessage("erreur:jsp");
     }
 
     Exception::Exception(string m){
-        cout << "constructeur d'initialisation (mere)" << endl;
+        //cout << "constructeur d'initialisation (mere)" << endl;
         setMessage(m);
     }
 
     Exception::Exception(const Exception& e){
-        cout << "constructeur de copie (mere)"<<endl;
+        //cout << "constructeur de copie (mere)"<<endl;
         setMessage(e.message);
     }
 
     Exception::~Exception() {
-        cout<<">>> destructeur (mere) <<<"<<endl;
+        //cout<<">>> destructeur (mere) <<<"<<endl;
     }
 
     void Exception::setMessage(string m) { 

@@ -10,12 +10,12 @@ namespace planning {
     const int TimingException::NO_TIMING = 2;
 
     TimingException::TimingException():Exception(){
-        cout<<"constructeur par defaut (filleT)"<<endl;
+        //cout<<"constructeur par defaut (filleT)"<<endl;
         setCode(0);
     }
 
     TimingException::TimingException(int i ) :Exception(){
-        cout << "constructeur d'initialisation (filleT)" << endl;
+        //cout << "constructeur d'initialisation (filleT)" << endl;
         switch(i)
         {
             case 1 : setCode(1);
@@ -29,12 +29,12 @@ namespace planning {
     }
 
     TimingException::TimingException(const TimingException& t) : Exception(t){
-        cout<<"constructeur de copie (filleT)"<<endl;
+        //cout<<"constructeur de copie (filleT)"<<endl;
         setCode(t.code);
     }
 
     TimingException::~TimingException() {
-        cout<<">>> destructeur (filleT) <<<"<<endl;
+        //cout<<">>> destructeur (filleT) <<<"<<endl;
     }
 
     void TimingException::setCode(int c) {
