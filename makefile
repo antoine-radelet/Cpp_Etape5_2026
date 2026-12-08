@@ -1,5 +1,5 @@
-Test5:	Test5.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o
-	g++  Test5.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o -o Test5
+Test5:	Test5.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o TimeException.o TimingException.o
+	g++  Test5.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o TimeException.o TimingException.o -o Test5
 
 Event.o:	Event.cpp Event.h
 	g++ Event.cpp -c
@@ -24,3 +24,9 @@ Classroom.o:	Classroom.cpp Classroom.h
 
 Exception.o:	Exception.cpp Exception.h
 	g++ Exception.cpp -c
+
+TimeException.o:	TimeException.cpp TimeException.h
+	g++ TimeException.cpp -c
+
+TimingException.o:	TimingException.cpp TimingException.h
+	g++	TimingException.cpp -c

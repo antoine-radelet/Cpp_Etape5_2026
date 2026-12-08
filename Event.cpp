@@ -1,4 +1,5 @@
 #include "Event.h"
+#include "TimingException.h"
 
 #include <stdlib.h>
 #include <iostream>
@@ -79,16 +80,14 @@ namespace planning{
   }
 
   const Timing& Event::getTiming() const{
+    if(timing==nullptr) throw TimingException(TimingException::NO_TIMING);
     return *timing;
   }
 
   void Event::display() const{
     cout<<"le code : "<<code<<endl;
     cout<<"le titre : "<<title<<endl;
-    if (timing != nullptr)
-      timing->display();
-    else
-      cout << "pas de timing associe" << endl;
+    getTiming().display();
   }
 
 }//end namespace

@@ -1,4 +1,5 @@
 #include "Time.h"
+#include "TimeException.h"
 
 #include <stdlib.h>
 #include <iostream>
@@ -37,12 +38,16 @@ namespace planning{
 	}
 
 	void Time::setHour(int h){
-		if(h<0 or h > 23)return;
+		if(h<0 or h > 23) {
+			throw TimeException(TimeException::INVALID_HOUR);
+		}
 		hour=h;
 	}
 
 	void Time::setMinute(int m){
-		if(m<0 or m > 59)return;
+		if(m<0 or m > 59){
+			throw TimeException(TimeException::INVALID_MINUTE);
+		}
 		min=m;
 	}
 
@@ -77,14 +82,14 @@ namespace planning{
 		int m=x%60;
 		
 		ttemp.min += m;
-		if (ttemp.min>60){
+		if (ttemp.min>=60){
 			ttemp.min=ttemp.min%60;
 			ttemp.hour+=1;
 		}
-		
+			
 		ttemp.hour+=h;
 		if(ttemp.hour>23) {
-			return t;
+			throw TimeException(TimeException::OVERFLOW);
 		}
 		else return ttemp;
 	}
@@ -93,18 +98,18 @@ namespace planning{
 		return t+x;
 	}
 
-	Time operator+(Time t1,Time t2){
+	Time operator+(Time t1,Time t2) {
 		Time ttemp(t1);
 		
 		ttemp.min += t2.min;
-		if (ttemp.min>60){
+		if (ttemp.min>=60){
 			ttemp.min=ttemp.min%60;
 			ttemp.hour+=1;
 		}
 		
 		ttemp.hour+=t2.hour;
 		if(ttemp.hour>23) {
-			return t1;
+			throw TimeException(TimeException::OVERFLOW);
 		}
 		else return ttemp;
 	}
@@ -126,7 +131,7 @@ namespace planning{
 		
 		ttemp.hour-=h;
 		if(ttemp.hour<0) {
-			return t;
+			throw TimeException(TimeException::OVERFLOW);
 		}
 		else return ttemp;
 	}
@@ -147,7 +152,7 @@ namespace planning{
 		
 		ttemp.hour-=t2.hour;
 		if(ttemp.hour<0) {
-			return t1;
+			throw TimeException(TimeException::OVERFLOW);
 		}
 		else return ttemp;
 	}
@@ -182,31 +187,31 @@ namespace planning{
 	{
 	 int h,m;
 	 cout << "Heure : ";
-   s >> h;
-   cout << "Minute : ";
-   s >> m;
+	 s >> h;
+	 cout << "Minute : ";
+	 s >> m;
 	 t.setHour(h);
 	 t.setMinute(m);
 	 return s;
 	}
 
-	Time Time::operator++(){
+	Time Time::operator++() {
 		(*this) = (*this) +30;
 		return (*this);
 	}
 
-	Time Time::operator++(int t){
+	Time Time::operator++(int t) {
 		Time temp(*this);
 		(*this) = (*this) +30;
 		return temp;
 	}
 
-	Time Time::operator--(){
+	Time Time::operator--() {
 		(*this) = (*this) -30;
 		return (*this);
 	}
 
-	Time Time::operator--(int t){
+	Time Time::operator--(int t) {
 		Time temp(*this);
 		(*this) = (*this) -30;
 		return temp;

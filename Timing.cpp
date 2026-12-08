@@ -1,5 +1,5 @@
 #include "Timing.h"
-
+#include "TimingException.h"
 
 #include <stdlib.h>
 #include <iostream>
@@ -42,9 +42,13 @@ namespace planning{
 		//cout<<">>> Timing destructeur <<<"<<endl;
 	}
 
-	void Timing::setDay(string d){
-		day = d;
-	}
+	void Timing::setDay(const string& d) {
+    if (d != "MONDAY" && d != "TUESDAY" && d != "WEDNESDAY" && d != "THURSDAY"
+        && d != "FRIDAY" && d != "SATURDAY" && d != "SUNDAY" && d != "pas de jour"){
+        throw TimingException(TimingException::INVALID_DAY);
+    }
+    else day = d;
+}
 
 	void Timing::setStart(const Time& t){
 		start = t;

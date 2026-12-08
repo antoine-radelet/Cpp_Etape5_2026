@@ -54,7 +54,7 @@ namespace planning {
     }
 
     Classroom& Classroom::operator=(const Classroom& c) {
-        Schedulable(c);//setId(c.getId());
+        setId(c.getId());
         name = c.name;
         seatingCapacity = c.seatingCapacity;
         return *this;

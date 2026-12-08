@@ -36,7 +36,7 @@ namespace planning{
 
 			~Timing();
 
-			void setDay(string d);
+			void setDay(const string& d);
 
 			void setStart(const Time& t);
 

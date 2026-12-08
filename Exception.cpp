@@ -35,4 +35,8 @@ namespace planning {
         return message; 
     }
 
+    void Exception::display() const{
+     cout<<getMessage()<<endl;
+    }
+
 }//end namespace

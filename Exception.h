@@ -23,6 +23,8 @@ namespace planning {
             void setMessage(std::string m);
 
             std::string getMessage() const;
-    }
-    
+
+            void display() const;
+    };
 }//end namespace
+#endif

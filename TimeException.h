@@ -9,17 +9,25 @@ namespace planning {
 
     class TimeException : public Exception {
         private:
+
             int code;
 
         public:
+
+            static const int INVALID_HOUR;
+            static const int INVALID_MINUTE;
+            static const int OVERFLOW;
+
             TimeException();
-            TimeException(int i, const std::string& n);
-            TimeException(const TimeException& g);
+            TimeException(int i);
+            TimeException(const TimeException& t);
             ~TimeException();
 
-            void setName(const std::string& n);
-            std::string getName() const;
+            void setCode(int c);
+            int getCode() const;
+
+            void display() const;
     };
 
-}
+}//end namespace
 #endif
